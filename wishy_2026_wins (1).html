@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wishy — My 2026 Wins</title>
+<style>
+:root{--pink:#ff83b8;--deep:#e84f91;--cream:#fff8fc;--yellow:#ffd95c;--ink:#53344a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at top,#fff3b8 0,#fff5fb 38%,#fbe6f4 100%);color:var(--ink);min-height:100vh}
+header{text-align:center;padding:28px 16px 8px} .logo{font-weight:900;letter-spacing:-2px;font-size:clamp(2.3rem,8vw,4rem);color:var(--deep)}h1{margin:0;font-size:clamp(1.35rem,4vw,2rem)}header p{margin:8px auto;color:#8d617a;max-width:500px}
+main{max-width:900px;margin:auto;padding:12px 16px 48px}.cake-area{display:flex;justify-content:center;align-items:center;min-height:340px;position:relative}
+.cake{position:relative;width:min(390px,90vw);height:260px;filter:drop-shadow(0 15px 12px #d98cb466)}
+.plate{position:absolute;bottom:0;left:2%;width:96%;height:28px;background:linear-gradient(#fff,#e8c9dc);border-radius:50%;box-shadow:0 5px 0 #d8a8c5}
+.tier{position:absolute;left:8%;width:84%;border-radius:30px 30px 24px 24px;background:linear-gradient(90deg,#f66eaa,#ffacd0 45%,#f77fb5);border-bottom:13px solid #e85b9b}
+.tier:before{content:"";position:absolute;top:-12px;left:0;width:100%;height:35px;border-radius:50%;background:linear-gradient(#ffd7e8,#ff9dc9);box-shadow:inset 0 -5px #f77db3}
+.bottom{bottom:20px;height:115px}.top{bottom:115px;height:85px;left:18%;width:64%;background:linear-gradient(90deg,#ff9dc9,#ffd0e3,#ff9dc9)}
+.sprinkle{position:absolute;z-index:3;font-size:18px}.candle{position:absolute;z-index:5;bottom:194px;width:12px;height:48px;border-radius:5px;background:repeating-linear-gradient(45deg,#fff 0 6px,#8fd9e8 6px 12px);cursor:pointer;transform-origin:bottom;transition:transform .2s}
+.candle:hover{transform:translateY(-8px) scale(1.08)}.flame{position:absolute;top:-17px;left:1px;width:10px;height:16px;background:linear-gradient(#fff77b,#ff9b36);border-radius:70% 30% 60% 40%;animation:flicker .7s infinite alternate}
+@keyframes flicker{to{transform:scale(.8) rotate(8deg);opacity:.8}}
+.candle:nth-of-type(1){left:27%}.candle:nth-of-type(2){left:39%}.candle:nth-of-type(3){left:51%}.candle:nth-of-type(4){left:63%}.candle:nth-of-type(5){left:75%}
+.cake-label{position:absolute;z-index:4;bottom:54px;left:0;width:100%;text-align:center;color:#fff;font-weight:900;font-size:1.3rem;text-shadow:0 2px 4px #ce4a89}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0 28px}.btn{border:0;border-radius:999px;padding:13px 20px;font-weight:800;font-size:1rem;cursor:pointer;background:var(--deep);color:white;box-shadow:0 5px 0 #c63a79}.btn.secondary{background:#fff;color:var(--deep);box-shadow:0 5px 0 #e6c4d8}.btn:active{transform:translateY(3px);box-shadow:none}
+.panel{background:#ffffffc9;border:1px solid #f2cce1;border-radius:22px;padding:20px;max-width:560px;margin:0 auto 25px;box-shadow:0 10px 30px #e7b5d233}
+.panel h2{text-align:center;margin-top:0}label{display:block;font-weight:700;margin:12px 0 6px}input,textarea{width:100%;padding:12px 14px;border:1px solid #e8bfd5;border-radius:12px;font:inherit;background:#fff}textarea{resize:vertical;min-height:80px}.panel .btn{width:100%;margin-top:15px}
+.wins h2{text-align:center}.win-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.win{background:#fff;border-radius:16px;padding:15px;border:1px solid #f4d5e5}.win strong{color:#d74285}.win p{margin:7px 0 0}.empty{text-align:center;color:#946b83}
+footer{text-align:center;padding:20px;color:#9a7890;font-size:.9rem}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#56354b;color:#fff;padding:12px 18px;border-radius:999px;display:none}
+</style>
+</head>
+<body>
+<header><div class="logo">Wishy ✨</div><h1>Our little cake of 2026 wins</h1><p>Every candle holds a win. Big, small, silly, brave — if it mattered to you, it belongs here.</p></header>
+<main>
+<section class="cake-area" aria-label="Interactive celebration cake">
+<div class="cake" id="cake"><div class="plate"></div><div class="tier bottom"></div><div class="tier top"></div>
+<div class="cake-label">2026 WINS</div>
+<div class="sprinkle" style="left:22%;bottom:95px">⭐</div><div class="sprinkle" style="left:35%;bottom:70px">💛</div><div class="sprinkle" style="left:67%;bottom:100px">✨</div><div class="sprinkle" style="left:78%;bottom:65px">🌸</div>
+</div></section>
+<div class="actions"><button class="btn" onclick="document.querySelector('#name').focus()">🕯️ Add my candle</button><button class="btn secondary" onclick="showRandom()">💖 Read a win</button></div>
+<section class="panel"><h2>Add your 2026 win 🎀</h2><form id="winForm"><label for="name">Your name or nickname</label><input id="name" maxlength="35" placeholder="e.g. Hana" required><label for="achievement">What are you proud of?</label><textarea id="achievement" maxlength="220" placeholder="I passed my exams, made a new friend, kept going..." required></textarea><button class="btn" type="submit">Add my win to the cake ✨</button></form></section>
+<section class="wins"><h2>Everyone's wins 💌</h2><div class="win-list" id="wins"><p class="empty">Your first win can go right here. Add yours above!</p></div></section>
+</main><footer>Made with a little love by Wishy 💗</footer><div id="toast"></div>
+<script>
+const KEY='wishy-2026-wins';
+let wins=JSON.parse(localStorage.getItem(KEY)||'[]');
+function render(){
+ const list=document.getElementById('wins');
+ list.innerHTML=wins.length?wins.map((w,i)=>`<article class="win"><strong>🕯️ ${escapeHtml(w.name)}</strong><p>${escapeHtml(w.achievement)}</p></article>`).join(''):'<p class="empty">Your first win can go right here. Add yours above!</p>';
+ const cake=document.getElementById('cake');cake.querySelectorAll('.candle').forEach(e=>e.remove());
+ wins.slice(-8).forEach((w,i)=>{let c=document.createElement('div');c.className='candle';c.style.left=(18+i*8)+'%';c.style.bottom=(194+(i%3)*7)+'px';c.innerHTML='<div class="flame"></div>';c.title=w.name+' — '+w.achievement;c.onclick=()=>toast(w.name+': '+w.achievement);cake.appendChild(c)});
+}
+document.getElementById('winForm').addEventListener('submit',e=>{e.preventDefault();let name=document.getElementById('name').value.trim(),achievement=document.getElementById('achievement').value.trim();if(!name||!achievement)return;wins.unshift({name,achievement});localStorage.setItem(KEY,JSON.stringify(wins));e.target.reset();render();toast('Your win is on the cake! 🎂')});
+function showRandom(){if(!wins.length){toast('Be the first to add a win 💗');return}let w=wins[Math.floor(Math.random()*wins.length)];toast(w.name+': '+w.achievement)}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3500)}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+</script>
+</body></html>
